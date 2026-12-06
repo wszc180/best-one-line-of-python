@@ -21,7 +21,7 @@ def entry_path():
 
 def read_entry(path):
     """Read the one-liner, stripped of surrounding whitespace."""
-    with open(path, encoding="utf-8") as handle:
+    with open(path, encoding="utf-8-sig") as handle:
         text = handle.read().replace("\r\n", "\n").strip()
     if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(f"one-liner must be 1-{MAX_CHARS} chars, got {len(text)}")
@@ -51,8 +51,12 @@ def write_output(text):
 
 def main():
     """Copy the one-liner from entry.txt to the grader's output path."""
-    text = read_entry(entry_path())
-    out_path = write_output(text)
+    try:
+        text = read_entry(entry_path())
+        out_path = write_output(text)
+    except (OSError, ValueError, SyntaxError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
     print(f"wrote {len(text)} chars to {out_path}")
     return 0
 

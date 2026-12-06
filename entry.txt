@@ -1,0 +1,1 @@
+print(*map(lambda n:'Fizz'*(n%3==0)+'Buzz'*(n%5==0)or n,range(1,101)),sep='\n')
